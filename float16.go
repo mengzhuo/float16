@@ -111,6 +111,9 @@ func Frombits(u16 uint16) Float16 {
 // Fromfloat32 returns a Float16 value converted from f32. Conversion uses
 // IEEE default rounding (nearest int, with ties to even).
 func Fromfloat32(f32 float32) Float16 {
+	if HasArchHalfFloatConvert {
+		return archF32ToF16(f32)
+	}
 	return Float16(f32bitsToF16bits(math.Float32bits(f32)))
 }
 
@@ -171,6 +174,9 @@ func Inf(sign int) Float16 {
 // Float32 returns a float32 converted from f (Float16).
 // This is a lossless conversion.
 func (f Float16) Float32() float32 {
+	if HasArchHalfFloatConvert {
+		return archF16ToF32(f)
+	}
 	u32 := f16bitsToF32bits(uint16(f))
 	return math.Float32frombits(u32)
 }

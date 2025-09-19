@@ -1,0 +1,15 @@
+#include "textflag.h"
+
+#ifdef GORISCV64_rva23u64
+TEXT ·archF16ToF32(SB),NOSPLIT,$0
+	MOVHF	x+0(FP), F10
+	FCVTSH	F10, F11
+	MOVF	F11, ret+8(FP)
+	RET
+
+TEXT ·archF32ToF16(SB),NOSPLIT,$0
+	MOVF	x+0(FP), F10
+	FCVTHS	F10, F11
+	MOVHF	F11, ret+8(FP)
+	RET
+#endif

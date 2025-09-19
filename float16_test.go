@@ -413,6 +413,9 @@ func TestAllFromFloat32(t *testing.T) {
 // Test all 65536 conversions from float16 to float32.
 // TestAllToFloat32 runs in under 1 second.
 func TestAllToFloat32(t *testing.T) {
+	if float16.HasArchHalfFloatConvert {
+		t.Skipf("Architecture has f16 to f32 convert")
+	}
 	// Blake2b is "078d8e3fac9480de1493f22c8f9bfc1eb2051537c536f00f621557d70eed1af057a487c3e252f6d593769f5288d5ab66d8e9cd1adba359838802944bdb731f4d"
 	const wantSHA512 = "1a4ccec9fd7b6e83310c6b4958a25778cd95f8d4f88b19950e4b8d6932a955f7fbd96b1c9bd9b2a79c3a9d34d653f55e671f8f86e6a5a876660cd38479001aa6"
 	const batchSize uint32 = 16384
